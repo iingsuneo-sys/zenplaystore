@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENTRIX – Game Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07050f;--card:#120b2a;--line:#3b2a78;--ink:#efe9ff;--mut:#a79bd0;--g:linear-gradient(90deg,#a855f7,#3b82f6,#ff2bd6);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -10%,#2a0d55 0,#0b0720 45%,var(--bg) 100%) fixed;color:var(--ink);font:500 17px/1.4 Rajdhani,system-ui,sans-serif}
+.neon{font-family:Orbitron,Impact,sans-serif;font-weight:900;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #a855f7aa)}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:#0b0720d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+header .neon{font-size:26px;margin-right:auto;letter-spacing:2px}
+#who{color:var(--mut);font-size:15px}
+button{font:700 15px Rajdhani,sans-serif;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;color:#fff;background:var(--g);box-shadow:0 0 14px #a855f766}
+button.ghost{background:#1a1040;border:1px solid var(--line);box-shadow:none}
+button:disabled{opacity:.5;cursor:default}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:22px 16px}
+h2{font-family:Orbitron,sans-serif;font-size:20px;margin:0 0 16px;letter-spacing:1px}
+.box{max-width:400px;margin:5vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 0 40px #7b2ff733}
+.box .neon{display:block;text-align:center;font-size:34px;letter-spacing:3px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;background:#1a1040;border:1px solid var(--line);box-shadow:none;color:var(--mut)}
+.tabs button.on{background:var(--g);color:#fff;border-color:transparent}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:15px}
+input[type=email],input[type=password],input[type=text]{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0b0720;color:var(--ink);font:500 17px Rajdhani,sans-serif;outline:0}
+input:focus{border-color:#ff2bd6;box-shadow:0 0 10px #ff2bd655}
+.err{color:#ff7ab8;min-height:22px;margin:10px 0 0;font-size:15px}
+.full{width:100%;margin-top:14px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 22px #a855f777}
+.cv{aspect-ratio:16/9;background:linear-gradient(135deg,#3b1d7a,#1e3a8a,#a3157e);display:flex;align-items:center;justify-content:center;font-size:40px}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:10px 12px 8px;font-size:18px;line-height:1.2;word-break:break-word}
+.row{display:flex;gap:8px;margin:0 12px 12px;margin-top:auto}
+.row .main{flex:1}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+footer{text-align:center;padding:18px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+.ov{position:fixed;inset:0;z-index:20;background:#05030dee;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 0 40px #7b2ff755}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.info{color:var(--mut);font-size:15px;margin:10px 0}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:8px 0}
+.covers .cv{border:2px solid var(--line);border-radius:8px;cursor:pointer;overflow:hidden}
+.covers .cv.sel{border-color:#ff2bd6;box-shadow:0 0 14px #ff2bd6}
+#player{padding:0;flex-direction:column;align-items:stretch;background:#000}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#0b0720;border-bottom:1px solid var(--line)}
+.bar b{font-family:Orbitron,sans-serif;font-size:15px}
+#frame{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header id="top" hidden>
+  <span class="neon">ZENTRIX</span>
+  <span id="who"></span>
+  <button id="addBtn" hidden>＋ Tambah Game</button>
+  <button id="outBtn" class="ghost">Keluar</button>
+</header>
+
+<main>
+  <section id="auth" class="box">
+    <span class="neon">ZENTRIX</span>
+    <p class="sub">Masuk dan mainkan game seru! 💜💙💖</p>
+    <div class="tabs"><button id="tLogin" class="on" type="button">Masuk</button><button id="tReg" type="button">Daftar</button></div>
+    <form id="authForm" novalidate>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="kamu@email.com">
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter">
+      <p class="err" id="authErr"></p>
+      <button class="full" id="authBtn" type="submit">MASUK</button>
+    </form>
+  </section>
+
+  <section id="home" hidden>
+    <h2 class="neon">🎮 GAME TERBARU</h2>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Belum ada game. Admin bisa tambah game pertama lewat tombol ＋ Tambah Game!</p>
+  </section>
+</main>
+
+<footer>© 2026 ZENTRIX. All rights reserved.</footer>
+
+<div class="ov" id="addOv" hidden>
+  <div class="modal">
+    <h2 class="neon">＋ TAMBAH GAME</h2>
+    <p class="info">Upload folder project game kamu (berisi .html, .css, .js, dan gambar .jpg).</p>
+    <div class="pick">
+      <button type="button" id="pickDir">📁 Pilih Folder</button>
+      <button type="button" id="pickFiles" class="ghost">📄 Pilih File Satu-satu</button>
+    </div>
+    <input type="file" id="fDir" webkitdirectory multiple hidden>
+    <input type="file" id="fFiles" multiple hidden>
+    <p class="info" id="pInfo"></p>
+    <div id="step2" hidden>
+      <div id="covWrap"><label>Pilih gambar untuk cover game:</label><div class="covers" id="covers"></div></div>
+      <label for="gname">Nama game</label>
+      <input id="gname" type="text" maxlength="40" placeholder="Contoh: Space Runner">
+    </div>
+    <p class="err" id="addErr"></p>
+    <div class="pick" style="margin-top:12px">
+      <button type="button" id="saveBtn" hidden>💾 Simpan</button>
+      <button type="button" id="cancelBtn" class="ghost">Batal</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="player" hidden>
+  <div class="bar"><button id="backBtn" class="ghost" type="button">← Kembali</button><b id="pname"></b></div>
+  <iframe id="frame" sandbox="allow-scripts allow-pointer-lock allow-popups allow-forms allow-modals" allow="fullscreen; autoplay; gamepad"></iframe>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* ===== penyimpanan browser: akun di localStorage, game di IndexedDB ===== */
+var dbp;
+function db(){return dbp||(dbp=new Promise(function(ok,no){
+  if(!window.indexedDB)return no(new Error('no idb'));
+  var r=indexedDB.open('zentrix',1);
+  r.onupgradeneeded=function(){r.result.createObjectStore('games',{keyPath:'id'});r.result.createObjectStore('files')};
+  r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)};
+}))}
+function tx(st,mode,fn){return db().then(function(d){return new Promise(function(ok,no){
+  var t=d.transaction(st,mode),r=fn(t);
+  t.oncomplete=function(){ok(r&&r.result)};t.onerror=t.onabort=function(){no(t.error)};
+})})}
+var users=function(){try{return JSON.parse(localStorage.getItem('zx_users')||'[]')}catch(e){return[]}};
+var me=null,games=[];
+
+async function hash(s){
+  var t='zx:'+s;
+  if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+  return btoa(unescape(encodeURIComponent(t)));
+}
+
+/* ===== login & daftar ===== */
+var mode='login';
+function setMode(m){mode=m;$('tLogin').classList.toggle('on',m==='login');$('tReg').classList.toggle('on',m==='reg');
+  $('authBtn').textContent=m==='login'?'MASUK':'DAFTAR';$('authErr').textContent='';
+  $('pw').autocomplete=m==='login'?'current-password':'new-password'}
+$('tLogin').onclick=function(){setMode('login')};$('tReg').onclick=function(){setMode('reg')};
+$('authForm').onsubmit=async function(e){
+  e.preventDefault();
+  var em=$('em').value.trim().toLowerCase(),pw=$('pw').value,er=$('authErr');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent='Format email belum benar.';
+  if(pw.length<6)return er.textContent='Password minimal 6 karakter.';
+  var us=users(),h=await hash(pw),u=us.find(function(x){return x.email===em});
+  if(mode==='reg'){
+    if(u)return er.textContent='Email sudah terdaftar, coba masuk.';
+    us.push({email:em,hash:h,role:us.length?'user':'admin'});
+    try{localStorage.setItem('zx_users',JSON.stringify(us))}catch(x){return er.textContent='Penyimpanan browser tidak tersedia.'}
+  }else if(!u||u.hash!==h)return er.textContent='Email atau password salah.';
+  localStorage.setItem('zx_session',em);$('pw').value='';start();
+};
+$('outBtn').onclick=function(){localStorage.removeItem('zx_session');start()};
+
+/* ===== halaman utama ===== */
+async function start(){
+  var em=localStorage.getItem('zx_session');
+  me=users().find(function(x){return x.email===em})||null;
+  $('auth').hidden=!!me;$('home').hidden=!me;$('top').hidden=!me;
+  if(!me)return;
+  $('who').textContent=me.email+(me.role==='admin'?' • ADMIN':'');
+  $('addBtn').hidden=me.role!=='admin';
+  await load();
+}
+async function load(){
+  try{games=(await tx('games','readonly',function(t){return t.objectStore('games').getAll()}))||[]}catch(e){games=[]}
+  games.sort(function(a,b){return b.at-a.at});
+  $('empty').hidden=games.length>0;
+  $('grid').innerHTML=games.map(function(g){
+    return '<div class="card"><div class="cv">'+(g.cover?'<img alt="'+esc(g.name)+'" src="'+g.cover+'">':'🎮')+'</div><h3>'+esc(g.name)+'</h3><div class="row"><button class="main" data-play="'+g.id+'">▶ MAIN</button>'+(me.role==='admin'?'<button class="ghost" data-del="'+g.id+'" title="Hapus">🗑</button>':'')+'</div></div>';
+  }).join('');
+}
+$('grid').onclick=async function(e){
+  var p=e.target.closest('[data-play]'),d=e.target.closest('[data-del]');
+  if(p)play(p.dataset.play);
+  if(d&&me.role==='admin'&&confirm('Hapus game ini?')){
+    await tx(['games','files'],'readwrite',function(t){t.objectStore('games').delete(d.dataset.del);t.objectStore('files').delete(d.dataset.del)});load();
+  }
+};
+
+/* ===== tambah game ===== */
+var proj=null,imgs=[],cov=-1;
+function aerr(m){$('addErr').textContent=m||''}
+function resetAdd(){proj=null;imgs=[];cov=-1;$('pInfo').textContent='';$('step2').hidden=true;$('saveBtn').hidden=true;$('gname').value='';$('covers').innerHTML='';aerr()}
+$('addBtn').onclick=function(){resetAdd();$('addOv').hidden=false};
+$('cancelBtn').onclick=function(){$('addOv').hidden=true};
+$('pickDir').onclick=function(){$('fDir').click()};
+$('pickFiles').onclick=function(){$('fFiles').click()};
+$('fDir').onchange=function(){onPick(this)};$('fFiles').onchange=function(){onPick(this)};
+function onPick(inp){
+  var fs=Array.from(inp.files);inp.value='';resetAdd();
+  if(!fs.length)return;
+  var root=fs[0].webkitRelativePath?fs[0].webkitRelativePath.split('/')[0]:'';
+  proj=fs.filter(function(f){return !/(^|\/)\.[^\/]*$/.test(f.webkitRelativePath||f.name)}).map(function(f){
+    return {path:f.webkitRelativePath?f.webkitRelativePath.split('/').slice(1).join('/'):f.name,type:f.type,blob:f}});
+  var size=proj.reduce(function(a,f){return a+f.blob.size},0);
+  if(size>60e6){proj=null;return aerr('Project terlalu besar (maksimal 60 MB).')}
+  if(!proj.some(function(f){return /\.html?$/i.test(f.path)})){proj=null;return aerr('Tidak ada file .html di project ini.')}
+  var n=function(r){return proj.filter(function(f){return r.test(f.path)}).length};
+  imgs=[];proj.forEach(function(f,i){if(/\.(jpe?g|png|webp|gif)$/i.test(f.path))imgs.push(i)});
+  $('pInfo').textContent='✅ '+proj.length+' file: '+n(/\.html?$/i)+' html, '+n(/\.css$/i)+' css, '+n(/\.js$/i)+' js, '+imgs.length+' gambar.';
+  $('covWrap').hidden=!imgs.length;
+  $('covers').innerHTML=imgs.map(function(i,k){return '<div class="cv" data-k="'+k+'"><img alt="" src="'+URL.createObjectURL(proj[i].blob)+'"></div>'}).join('');
+  $('gname').value=root;$('step2').hidden=false;$('saveBtn').hidden=false;
+}
+$('covers').onclick=function(e){
+  var c=e.target.closest('[data-k]');if(!c)return;
+  cov=imgs[+c.dataset.k];
+  Array.prototype.forEach.call($('covers').children,function(x){x.classList.toggle('sel',x===c)});
+};
+function thumb(blob){return new Promise(function(ok){
+  var u=URL.createObjectURL(blob),i=new Image();
+  i.onload=function(){var c=document.createElement('canvas');c.width=480;c.height=270;var x=c.getContext('2d'),r=Math.max(480/i.width,270/i.height),w=i.width*r,h=i.height*r;
+    x.drawImage(i,(480-w)/2,(270-h)/2,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};
+  i.onerror=function(){ok('')};i.src=u})}
+$('saveBtn').onclick=async function(){
+  var nm=$('gname').value.trim();
+  if(!nm)return aerr('Isi nama game dulu ya.');
+  if(imgs.length&&cov<0)return aerr('Pilih satu gambar untuk cover dulu.');
+  $('saveBtn').disabled=true;aerr();
+  try{
+    var g={id:'g'+Date.now(),name:nm,cover:cov>=0?await thumb(proj[cov].blob):'',by:me.email,at:Date.now()};
+    var files=proj.map(function(f){return {path:f.path,type:f.type,blob:f.blob}});
+    await tx(['games','files'],'readwrite',function(t){t.objectStore('games').put(g);t.objectStore('files').put(files,g.id)});
+    $('addOv').hidden=true;await load();
+  }catch(e){aerr('Gagal menyimpan. Penyimpanan browser mungkin penuh atau tidak tersedia.')}
+  $('saveBtn').disabled=false;
+};
+
+/* ===== main game: rakit semua file project jadi satu halaman ===== */
+var SHIM='<script>try{localStorage.getItem("x")}catch(e){var m={};["localStorage","sessionStorage"].forEach(function(n){Object.defineProperty(window,n,{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}})})}<\/script>';
+async function build(files){
+  var rd=function(b,u){return new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};u?r.readAsDataURL(b):r.readAsText(b)})};
+  var ext=function(p){return (p.split('.').pop()||'').toLowerCase()};
+  var isT=function(p){return /^(js|css|html?)$/.test(ext(p))};
+  var M={};files.forEach(function(f){M[f.path.toLowerCase()]=f});
+  var score=function(p){return /(^|\/)index\.html?$/i.test(p)?0:1};
+  var entry=files.filter(function(f){return /^html?$/.test(ext(f.path))}).sort(function(a,b){return score(a.path)-score(b.path)||a.path.split('/').length-b.path.split('/').length})[0];
+  if(!entry)return null;
+  var dir=entry.path.replace(/[^\/]*$/,'');
+  var res=function(ref,base){try{
+    var p=decodeURIComponent(new URL(ref.split('#')[0].split('?')[0],'http://x/'+base).pathname.slice(1)).toLowerCase();
+    return M[p]||files.find(function(f){return f.path.split('/').pop().toLowerCase()===p.split('/').pop()})||null}catch(e){return null}};
+  var du={};
+  await Promise.all(files.filter(function(f){return !isT(f.path)}).map(async function(f){du[f.path]=await rd(f.blob,1)}));
+  var local=function(v){return v&&!/^(data:|https?:|\/\/|#|mailto:|javascript:|blob:)/i.test(v)};
+  var cssFix=function(t,base){return t.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g,function(m,q,u){
+    if(!local(u))return m;var f=res(u,base);return f&&du[f.path]?'url("'+du[f.path]+'")':m})};
+  var doc=new DOMParser().parseFromString(await rd(entry.blob),'text/html');
+  var links=Array.from(doc.querySelectorAll('link[rel~=stylesheet][href]'));
+  for(var i=0;i<links.length;i++){var f=res(links[i].getAttribute('href'),dir);
+    if(f&&local(links[i].getAttribute('href'))){var s=doc.createElement('style');s.textContent=cssFix(await rd(f.blob),f.path.replace(/[^\/]*$/,''));links[i].replaceWith(s)}}
+  var scs=Array.from(doc.querySelectorAll('script[src]'));
+  for(var j=0;j<scs.length;j++){var f2=res(scs[j].getAttribute('src'),dir);
+    if(f2&&local(scs[j].getAttribute('src'))){var s2=doc.createElement('script');if(scs[j].type)s2.type=scs[j].type;
+      s2.textContent=(await rd(f2.blob)).replace(/<\/script/gi,'<\\/script');scs[j].replaceWith(s2)}}
+  doc.querySelectorAll('style').forEach(function(s){s.textContent=cssFix(s.textContent,dir)});
+  doc.querySelectorAll('[src],[poster],[href]').forEach(function(e){['src','poster','href'].forEach(function(a){
+    var v=e.getAttribute(a);if(local(v)){var f=res(v,dir);if(f&&du[f.path])e.setAttribute(a,du[f.path])}})});
+  doc.head.insertAdjacentHTML('afterbegin',SHIM);
+  var out='<!DOCTYPE html>'+doc.documentElement.outerHTML;
+  Object.keys(du).map(function(p){return {r:p.indexOf(dir)===0?p.slice(dir.length):p,u:du[p]}}).sort(function(a,b){return b.r.length-a.r.length}).forEach(function(a){
+    out=out.replace(new RegExp('(["\'(`]\\s*)(?:\\.\\/)?'+a.r.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),function(m,q){return q+a.u})});
+  return out;
+}
+async function play(id){
+  var g=games.find(function(x){return x.id===id});if(!g)return;
+  $('pname').textContent=g.name;$('player').hidden=false;
+  $('frame').srcdoc='<body style="margin:0;background:#07050f;color:#a79bd0;font:18px sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">Memuat game… 🎮</body>';
+  try{
+    var files=await tx('files','readonly',function(t){return t.objectStore('files').get(id)});
+    var html=await build(files||[]);
+    $('frame').srcdoc=html||'<body style="font:18px sans-serif;padding:20px">File .html game tidak ditemukan.</body>';
+    $('frame').onload=function(){$('frame').focus()};
+  }catch(e){$('frame').srcdoc='<body style="font:18px sans-serif;padding:20px">Game gagal dimuat.</body>'}
+}
+$('backBtn').onclick=function(){$('frame').srcdoc='';$('player').hidden=true};
+
+start();
+})();
+</script>
+</body>
+</html>
